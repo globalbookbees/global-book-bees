@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://globalbookbees.com"),
@@ -75,12 +76,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="text-gray-900 antialiased min-h-screen bg-[#e8e9e8]">
+      <body className="text-gray-900 antialiased min-h-screen bg-[#e8e9e8] flex flex-col">
+        {/* Header */}
         <Header />
 
-        <main className="max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Main Content */}
+        <main className="flex-1 max-w-[1800px] mx-auto w-full px-4 sm:px-6 lg:px-8">
           {children}
         </main>
+
+        {/* Footer */}
+        <Footer />
       </body>
     </html>
   );

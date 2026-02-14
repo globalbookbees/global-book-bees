@@ -14,7 +14,6 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
 
-  /* Sticky Scroll */
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
@@ -23,7 +22,6 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  /* Close desktop search when clicking outside */
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -63,7 +61,7 @@ export default function Header() {
     >
       {/* ================= TOP BAR ================= */}
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
-        {/* Left Side (Menu + Logo) */}
+        {/* Left Side */}
         <div className="flex items-center gap-4">
           <button
             className="lg:hidden text-xl"
@@ -77,16 +75,16 @@ export default function Header() {
 
           <Link href="/" className="flex items-center">
             <Image
-              src="/logo.png"
+              src="/logo12.png"
               alt="Logo"
-              width={110}
-              height={110}
+              width={45}
+              height={45}
               priority
             />
           </Link>
         </div>
 
-        {/* Desktop Search (WIDER NOW) */}
+        {/* Desktop Search */}
         <div
           ref={searchRef}
           className="hidden lg:block flex-1 max-w-[900px] mx-8 relative"
@@ -103,7 +101,7 @@ export default function Header() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-4">
-          {/* Mobile Search Icon */}
+          {/* Mobile Search */}
           <button
             className="lg:hidden text-lg text-gray-700"
             onClick={() => {
@@ -123,11 +121,13 @@ export default function Header() {
             <FiShoppingCart />
           </button>
 
-          <button className="hidden md:block bg-[#da272f] text-white px-4 py-2 rounded-full text-sm hover:opacity-90 transition">
+          {/* BeeExpress Gradient */}
+          <button className="hidden md:block bg-gradient-to-r from-[#E7731E] to-[#F9AC24] text-white px-4 py-2 rounded-full text-sm font-medium shadow-md hover:scale-105 hover:shadow-lg transition-all duration-300">
             BeeExpress
           </button>
 
-          <button className="hidden md:block bg-black text-white px-4 py-2 rounded-full text-sm hover:opacity-90 transition">
+          {/* Account Gradient */}
+          <button className="hidden md:block bg-gradient-to-r from-[#E7731E] to-[#F9AC24] text-white px-4 py-2 rounded-full text-sm font-medium shadow-md hover:scale-105 hover:shadow-lg transition-all duration-300">
             Account
           </button>
         </div>
@@ -210,7 +210,7 @@ export default function Header() {
         </div>
       </nav>
 
-      {/* ================= MEGA PANEL (Desktop Only) ================= */}
+      {/* ================= MEGA PANEL ================= */}
       <div
         className={`hidden lg:block absolute left-0 top-full w-full bg-gray-100 shadow-lg transition-all duration-300 ${
           isOpen
