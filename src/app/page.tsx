@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import Hero from "@/components/Hero";
 import TopSellingBooks from "@/components/TopSellingBooks";
 import CategorySection from "@/components/CategorySection";
@@ -7,36 +9,60 @@ import CTABanner from "@/components/CTABanner";
 import TopComicsSection from "@/components/TopComicsSection";
 import OffersSection from "@/components/OffersSection";
 import BlogSection from "@/components/BlogSection";
+import BulkEnquiry from "@/components/BulkEnquiry";
+
+/* Skeletons */
+import TopSellingSkeleton from "@/components/skeletons/TopSellingSkeleton";
+import CategorySkeleton from "@/components/skeletons/CategorySkeleton";
+import ScienceKitsSkeleton from "@/components/skeletons/ScienceKitsSkeleton";
+import ComicsSkeleton from "@/components/skeletons/ComicsSkeleton";
+import BlogSkeleton from "@/components/skeletons/BlogSkeleton";
+import BulkEnquirySkeleton from "@/components/skeletons/BulkEnquirySkeleton";
 
 export default function Home() {
   return (
-    <>
-      {/* Hero Section */}
+    <main className="overflow-x-hidden">
+      {/* ================= HERO ================= */}
       <Hero />
 
-      {/* Top Selling Books */}
-      <TopSellingBooks />
+      {/* ================= TOP SELLING ================= */}
+      <Suspense fallback={<TopSellingSkeleton />}>
+        <TopSellingBooks />
+      </Suspense>
 
-      {/* Shop by Category */}
-      <CategorySection />
+      {/* ================= CATEGORIES ================= */}
+      <Suspense fallback={<CategorySkeleton />}>
+        <CategorySection />
+      </Suspense>
 
-      {/* Science Kits */}
-      <ScienceKitsSection />
+      {/* ================= SCIENCE KITS ================= */}
+      <Suspense fallback={<ScienceKitsSkeleton />}>
+        <ScienceKitsSection />
+      </Suspense>
 
-      {/* Trust Badges */}
+      {/* ================= TRUST SECTION ================= */}
       <TrustBadgesSection />
 
-      {/* Call to Action Banner */}
+      {/* ================= CTA PROMO ================= */}
       <CTABanner />
 
-      {/* Top Comics */}
-      <TopComicsSection />
+      {/* ================= COMICS ================= */}
+      <Suspense fallback={<ComicsSkeleton />}>
+        <TopComicsSection />
+      </Suspense>
 
-      {/* Offers Section */}
+      {/* ================= OFFERS ================= */}
       <OffersSection />
 
-      {/* Blog Section */}
-      <BlogSection />
-    </>
+      {/* ================= BLOG ================= */}
+      <Suspense fallback={<BlogSkeleton />}>
+        <BlogSection />
+      </Suspense>
+
+      {/* ================= BULK ENQUIRY ================= */}
+      <Suspense fallback={<BulkEnquirySkeleton />}>
+        <BulkEnquiry />
+      </Suspense>
+    </main>
   );
 }

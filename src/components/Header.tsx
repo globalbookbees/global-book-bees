@@ -101,7 +101,6 @@ export default function Header() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-4">
-          {/* Mobile Search */}
           <button
             className="lg:hidden text-lg text-gray-700"
             onClick={() => {
@@ -112,24 +111,28 @@ export default function Header() {
             <FaSearch />
           </button>
 
-          <button className="hidden md:flex items-center gap-1 text-sm font-medium text-gray-700 hover:text-black transition">
-            <FiHexagon className="text-lg" />
-            Hive
-          </button>
+          <Link href="/hive">
+            <button className="hidden md:flex items-center gap-1 text-sm font-medium text-gray-700 hover:text-black transition">
+              <FiHexagon className="text-lg" />
+              Hive
+            </button>
+          </Link>
 
           <button className="text-lg text-gray-700 hover:text-black transition">
             <FiShoppingCart />
           </button>
 
-          {/* BeeExpress Gradient */}
-          <button className="hidden md:block bg-gradient-to-r from-[#E7731E] to-[#F9AC24] text-white px-4 py-2 rounded-full text-sm font-medium shadow-md hover:scale-105 hover:shadow-lg transition-all duration-300">
-            BeeExpress
-          </button>
+          <Link href="/collection/bee-express">
+            <button className="hidden md:block bg-gradient-to-r from-[#E7731E] to-[#F9AC24] text-white px-4 py-2 rounded-full text-sm font-medium shadow-md hover:scale-105 hover:shadow-lg transition-all duration-300">
+              BeeExpress
+            </button>
+          </Link>
 
-          {/* Account Gradient */}
-          <button className="hidden md:block bg-gradient-to-r from-[#E7731E] to-[#F9AC24] text-white px-4 py-2 rounded-full text-sm font-medium shadow-md hover:scale-105 hover:shadow-lg transition-all duration-300">
-            Account
-          </button>
+          <Link href="/account">
+            <button className="hidden md:block bg-gradient-to-r from-[#E7731E] to-[#F9AC24] text-white px-4 py-2 rounded-full text-sm font-medium shadow-md hover:scale-105 hover:shadow-lg transition-all duration-300">
+              Account
+            </button>
+          </Link>
         </div>
       </div>
 
@@ -182,7 +185,11 @@ export default function Header() {
       )}
 
       {/* ================= DESKTOP NAV ================= */}
-      <nav className="hidden lg:block border-t border-gray-200 bg-white">
+      <nav
+        className={`hidden lg:block border-t border-gray-200 bg-white overflow-hidden transition-all duration-300 ${
+          isScrolled ? "max-h-0 opacity-0" : "max-h-20 opacity-100"
+        }`}
+      >
         <div className="max-w-screen-2xl mx-auto px-6 py-3 flex gap-8 text-sm font-medium text-gray-600">
           {[
             "Fiction",
